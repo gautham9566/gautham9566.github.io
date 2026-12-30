@@ -1,0 +1,65 @@
+---
+import { EDUCATION, PROFILE, PUBLICATIONS } from '../../data/profile';
+---
+
+<section class="section" id="education">
+  <div class="container">
+    <div class="center-head">
+      <h2 class="display-h2">Education &amp; publications</h2>
+      <p class="center-sub">
+        Academic foundation in electrical &amp; computer engineering paired with peer-reviewed IoT and computer vision research.
+      </p>
+    </div>
+
+    <div class="methods-grid">
+      <article class="method-card is-warm">
+        <svg class="corner-motif" viewBox="0 0 180 180" fill="none" aria-hidden="true">
+          <g stroke="rgba(230,120,40,0.12)" stroke-width="1">
+            <circle cx="130" cy="50" r="64" />
+            <circle cx="130" cy="50" r="44" />
+            <circle cx="100" cy="30" r="44" />
+            <circle cx="155" cy="75" r="44" />
+          </g>
+        </svg>
+
+        <div class="method-num">01</div>
+        <h3>Education</h3>
+
+        {EDUCATION.map((item, idx) => (
+          <>
+            {idx > 0 && <hr class="method-divider" />}
+            <div class="edu-item">
+              <div class="edu-meta">{item.period} · {item.score}</div>
+              <div class="edu-degree">{item.degree}</div>
+              <div class="edu-school">{item.school}</div>
+            </div>
+          </>
+        ))}
+      </article>
+
+      <article class="method-card">
+        <div class="method-num">02</div>
+        <h3>Publications</h3>
+
+        {PUBLICATIONS.map((pub, idx) => (
+          <>
+            {idx > 0 && <hr class="method-divider" />}
+            <div class="pub-item">
+              <div class="pub-venue">{pub.venue}</div>
+              <div class="pub-title">{pub.title}</div>
+            </div>
+          </>
+        ))}
+      </article>
+    </div>
+  </div>
+
+  <div class="closing">
+    <h2 class="display-h2">Let’s build something reliable.</h2>
+    <p>Open to conversations around distributed systems, Kubernetes automation, and practical AI tooling.</p>
+    <div class="closing-actions">
+      <a class="btn btn-primary" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+      <a class="btn btn-secondary" href={PROFILE.githubUrl} target="_blank" rel="noreferrer">View GitHub →</a>
+    </div>
+  </div>
+</section>
