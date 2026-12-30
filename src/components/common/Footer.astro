@@ -1,0 +1,40 @@
+---
+import Brand from './Brand.astro';
+import { NAV_LINKS, PROFILE, PROJECTS } from '../../data/profile';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <Brand />
+      <p>{PROFILE.role} at {PROFILE.company}. Based in {PROFILE.location}.</p>
+    </div>
+
+    <div class="footer-links">
+      <div>
+        <h4>Projects</h4>
+        {PROJECTS.map((project) => (
+          <a href={`#${project.id}`}>{project.shortName}</a>
+        ))}
+      </div>
+      <div>
+        <h4>Profile</h4>
+        {NAV_LINKS.map((link) => (
+          <a href={link.href}>{link.label}</a>
+        ))}
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href={`mailto:${PROFILE.email}`}>Email</a>
+        <a href={`tel:${PROFILE.phone}`}>+91 {PROFILE.phone}</a>
+        <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+        <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {new Date().getFullYear()} {PROFILE.fullName}.</span>
+    <span>Built with Astro</span>
+  </div>
+  <div class="footer-art" aria-hidden="true">{PROFILE.wordmark}</div>
+</footer>

@@ -1,0 +1,41 @@
+---
+import '../styles/tokens.css';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import { PROFILE } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.fullName} — ${PROFILE.role}`,
+  description = PROFILE.summary,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <script is:inline>
+      (function () {
+        var t = 'full';
+        var n = navigator;
+        if (n.connection && n.connection.saveData) t = 'static';
+        else if ((n.hardwareConcurrency || 8) <= 4 || (n.deviceMemory || 8) <= 4) t = 'lite';
+        document.documentElement.setAttribute('data-fx', t);
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
+</html>
